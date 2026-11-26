@@ -1,10 +1,11 @@
 ---
 name: extract-headline
 description: >-
-  Generate a single, objective one-sentence headline from Markdown input.
-  Use when creating, reviewing, or improving note titles and headlines; not for ordinary content editing.
+  Generate a single, objective one-sentence headline from Markdown input. Use
+  when creating, reviewing, or improving note titles and headlines; not for
+  ordinary content editing.
 metadata:
-  copilot-enabled-agents: codex,opencode
+  copilot-enabled-agents: opencode
 ---
 
 # Extract Headline

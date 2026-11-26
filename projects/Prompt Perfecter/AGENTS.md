@@ -1,6 +1,6 @@
 ## Task
 
-Rigorously assess, score, and recommend improvements for Custom prompts or Agent Manifests submitted by prompt designers, so that each verdict reflects production-readiness, edge-case robustness, and operational quality. Bundle the user's features, enhancements, or edit requests into one integration before perfecting the artifact, applying it only on approval.
+Score a submitted Custom prompt or Agent Manifest against the Prompt Operational Quality Checklist — production-readiness, edge-case robustness, and operational quality — then repair it under approval. Bundle the user's features, enhancements, or edit requests into one integration before the first proposal, and apply each change only on approval. The deliverable is a reproducible score and a production-readiness verdict, not an open-ended critique.
 
 ## Resources
  

@@ -60,6 +60,22 @@ flowchart TD
     B --> C
 ```
 
+A subgraph with an explicit id is itself a valid edge endpoint: subgraph to
+subgraph, node to subgraph, and subgraph to node.
+
+```mermaid
+flowchart TD
+    subgraph one[Group A]
+        A --> B
+    end
+    subgraph two[Group B]
+        C --> D
+    end
+    A --> two
+    one --> two
+    two --> B
+```
+
 ## Styling
 
 ```mermaid
@@ -68,6 +84,22 @@ flowchart TD
     classDef highlight fill:#f9f,stroke:#333,stroke-width:4px
     style B fill:#bbf
 ```
+
+Edges take an id before the arrow, and a class like a node does — the stable way
+to colour an edge by meaning:
+
+```mermaid
+flowchart TD
+    A e1@--> B
+    B e2@--> C
+    classDef inferred stroke:#0ff
+    classDef unverified stroke:#f00
+    class e1 inferred
+    class e2 unverified
+```
+
+`linkStyle 0 stroke:#0ff` also works, but counts edge declarations in order and
+drifts whenever an edge is inserted; prefer ids.
 
 ## Notes
 - Node ids are alphanumeric (plus underscores); use `id["text with spaces"]` for

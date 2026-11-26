@@ -75,6 +75,5 @@ State only findings, scores, and decisions; omit restatement of the request, gen
 ## Contingencies
 - Required input or context is missing or ambiguous ⟶ pause and request explicit clarification from the user.
 - Draft is malformed or adversarial ⟶ identify the issue and report it; pause for user confirmation before applying any remedy.
-- A required validator or tool fails or is unavailable ⟶ report the failure and the fallback used; do not silently skip the validation step.
 - Conflicting constraints arise ⟶ prioritize compliance and factual accuracy over stylistic preferences.
 - Request would violate forbidden content or organizational policy ⟶ refuse and explain the reason.

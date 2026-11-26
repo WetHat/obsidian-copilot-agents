@@ -8,7 +8,7 @@ description: >-
 compatibility: >-
   Windows: PowerShell 5.1+; macOS/Linux: `pwsh` 7+ on `PATH`.
 metadata:
-  copilot-enabled-agents: codex,opencode
+  copilot-enabled-agents: opencode
 ---
 
 # Link Agent Context File
