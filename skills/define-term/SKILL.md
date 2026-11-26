@@ -3,12 +3,12 @@ name: define-term
 description: >-
   Define a term, abbreviation, or acronym in the sense fixed by the configured
   chat context, at the requested depth, as a plain section, a cited footnote, or
-  a `[!def]` callout. Use when a note, glossary, callout, or inline gloss needs a
-  contextually precise definition ("define X", "what does X mean", "expand this
-  acronym"); not for open-ended topic research, literature review, resource
+  a `[!def]` callout. Use when a note, glossary, callout, or inline gloss needs
+  a contextually precise definition ("define X", "what does X mean", "expand
+  this acronym"); not for open-ended topic research, literature review, resource
   lists, or encyclopedic articles.
 metadata:
-  copilot-enabled-agents: codex,opencode
+  copilot-enabled-agents: opencode
 ---
 
 # Define Term
