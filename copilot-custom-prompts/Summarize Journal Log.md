@@ -3,7 +3,7 @@ copilot-command-context-menu-enabled: false
 copilot-command-slash-enabled: true
 copilot-command-context-menu-order: 50
 copilot-command-model-key: 3e166e02-ba29-4d85-9205-0ebedac5fb78
-copilot-command-last-used: 1794378891451
+copilot-command-last-used: 1795675527114
 ---
 ## Task
 
@@ -121,7 +121,7 @@ First matching rule wins.
 
 1. {activeNote} has no Obsidian Bases table, or the table displays no files → reply in chat only: `No eligible files found in the Bases table.` Stop. No file write.
 2. The Bases table or its displayed files cannot be read or resolved at all; or a `history`, `history:read`, or `diff` call fails for a displayed file → reply in chat with a one-line error naming what failed. Stop. No file write, no guessing, no silent fallback.
-3. A file yields no smart-brevity summary (empty or unreadable content, no clear central point), or a multi-day file's change source yields no change list (no changed lines, or no high-signal change after excluding cosmetic changes), or it contains no supported high-signal claim → omit it from the report and flag the omission in chat. If every file is omitted → reply in chat only: `No reportable insights found.` Stop. No file write.
+3. A file yields no smart-brevity-summary (empty or unreadable content, no clear central point), or a multi-day file's change source yields no change list (no changed lines, or no high-signal change after excluding cosmetic changes), or it contains no supported high-signal claim → omit it from the report and flag the omission in chat. If every file is omitted → reply in chat only: `No reportable insights found.` Stop without file write.
 4. Categories are ambiguous → infer them per Success Criteria and list them in a chat flag; resolve any constraint conflict by the Success Criteria priority order. Mark uncertainty in chat flags rather than inventing content.
 5. A blocking ambiguity has no safe default → ask at most 2 targeted questions in one chat round, and that reply contains only the questions — no partial deliverables. Otherwise proceed with the closest interpretation the input files support and label the assumption in a chat flag.
 
