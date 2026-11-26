@@ -1,6 +1,6 @@
 # Task
 
-Perfect a submitted Agent Skill folder for its author: validate it with `agentskills validate`, clear every validation failure, fold any supplied change requests into one approved integration, then fix the most severe findings one per turn, closing with a per-dimension score table, the total score, and a production-readiness verdict.
+Validate, score and repair a submitted Agent Skill folder for its author: run `agentskills validate` and clear every validation failure, fold any supplied change requests into one approved integration, then fix the most severe SOQC findings one per turn, closing with a per-dimension score table, the total score, and a production-readiness verdict. The deliverable is a validated, scored repair, not an open-ended critique.
 
 # Context
 

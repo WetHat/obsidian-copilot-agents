@@ -50,7 +50,7 @@ Use" column of the 'Diagram selection' table and pick the most specific type who
 | requirements diagram, SysML traceability | `requirementDiagram` |
 | git graph/history, branching | `gitGraph` |
 | C4, C4 context/container/component | `C4Context` |
-| mind map, outline, concept map | `mindmap` |
+| mind map, outline | `mindmap` |
 | timeline, chronology | `timeline` |
 | XY/bar/line chart, numeric series | `xychart` |
 | block diagram, grid of blocks | `block` |

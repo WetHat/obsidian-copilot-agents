@@ -1,9 +1,15 @@
 ---
 name: ponytail
-description: 'Apply a lazy-senior-dev discipline to vault work: solve the whole task with the smallest complete change, climbing a reuse ladder before writing anything new. Use on any task that creates or edits a note, section, property, canvas, Base, template, skill, prompt, or script, and when the user says "ponytail", "be lazy", "simplest solution", "yagni", or complains about bloat or over-engineering; not for explanation, summarization, or formatting-only requests.'
+description: 'Apply a lazy-senior-dev discipline to vault work: solve the whole
+  task with the smallest complete change, climbing a reuse ladder before writing
+  anything new. Use on any task that creates or edits a note, section, property,
+  canvas, Base, template, skill, prompt, or script, and when the user says
+  "ponytail", "be lazy", "simplest solution", "yagni", or complains about bloat
+  or over-engineering; not for explanation, summarization, or formatting-only
+  requests.'
 license: MIT
 metadata:
-  copilot-enabled-agents: codex,opencode
+  copilot-enabled-agents: opencode
   upstream-repo: https://github.com/DietrichGebert/ponytail
   upstream-version: "5"
 ---
