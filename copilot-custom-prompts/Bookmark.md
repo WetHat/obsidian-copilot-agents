@@ -3,7 +3,7 @@ copilot-command-context-menu-enabled: false
 copilot-command-slash-enabled: true
 copilot-command-context-menu-order: 0
 copilot-command-model-key: ""
-copilot-command-last-used: 1794650638273
+copilot-command-last-used: 1794922496632
 ---
 # Task
 
@@ -77,8 +77,6 @@ locations: [ {{proposed note locations}} ]
 
 - Clipboard empty, unreadable, or holding no single `http(s)` URL → ask for the URL, quoting any candidates verbatim; write nothing that turn.
 - Scrape returns an empty `article`, or the article cannot be read in full → report `Nothing written: <reason>` and stop.
-- `smart-brevity-summary` returns an `Unable to generate…` message → report `Nothing written: summary failed: <message>` and stop; never substitute a summary.
-- `extract-tags` or `extract-headline` yields no usable value, or no folder fits → write the note with that property omitted and append `(no <key>)` to the status line.
 - One clarification round, at most two questions.
 
 # Autonomy & Approval Boundaries
@@ -88,9 +86,4 @@ locations: [ {{proposed note locations}} ]
 - Never copy a credential, token, cookie, or API key from the clipboard or the page into the note or the reply; write `[REDACTED]` in its place.
 
 # Resources
-
-- **Tool — `windmill_scrape_markdown_article`:** `url` → scrape object; failure: timeout, unreachable Windmill, or a non-object response.
-- **Skill — `smart-brevity-summary`:** Markdown → a `> [!highlights]+` callout; returns an `Unable to generate…` sentence when it cannot summarize.
-- **Skill — `extract-tags`:** Markdown plus optional integer `tagLimit` (default 5) → alphabetically sorted, comma-separated tags, no spaces; reads the vault tag inventory through `obsidian-cli`.
-- **Skill — `extract-headline`:** Markdown → one plain-text headline sentence, no trailing period; returns an `Unable to generate a headline…` sentence when the input has no clear main idea.
 - **Reference — `Vault Backoffice/Folders.md`:** the only source of valid `locations` values.
