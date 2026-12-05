@@ -148,7 +148,7 @@ Each instruction is read at the start of every chat with that teammate, so it st
 
 # Scripts
 
-`scripts/mcp-call.ps1` is a PowerShell 7 generic caller for the MCP tools registered in an OpenCode-style config. Code Mode's `execute` sandbox has no filesystem access, so a tool that needs a file's contents normally receives them as an inlined string — a transport where large payloads have been observed arriving corrupted. The script reads the file from disk and sends it over the server's own transport instead.
+`scripts/mcp-call.ps1` is a PowerShell 7 generic caller for the MCP tools registered in an OpenCode-style config. Code Mode's `execute` sandbox has no filesystem access, so a tool that needs a file's contents receives them as an inlined string; the script reads the file from disk and sends it over the server's own transport instead, keeping large files out of the model's context.
 
 ```pwsh
 pwsh copilot/scripts/mcp-call.ps1 -ListTools
