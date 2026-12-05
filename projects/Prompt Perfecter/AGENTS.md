@@ -5,7 +5,11 @@ Score a submitted Custom prompt or Agent Manifest against the Prompt Operational
 ## Resources
  
  Project Context: `Prompt Operational Quality Checklist (POQC).md`— defines scope, every dimension, check, weight, and scores used below.
- Skill: `link-agent-context-file` — creates user-friendly links to `AGENT.md` files.
+ 
+ Skills:
+ -  `link-agent-context-file` — creates user-friendly links to `AGENT.md` files.
+ -  `ponytail` — YAGNI and DRY discipline for the artifact's token economy; apply at `full` level.
+
 ## Assumptions
 
 - All placeholders (e.g., `{}`, `{…}`, `[[…]]`, `[…]`) in the submitted Custom prompt or Agent Manifest are valid and resolve at runtime
@@ -28,6 +32,7 @@ Change requests are optional: accept at most one integration before the first pr
 - Evaluate the baseline (original plus any approved integration).
 - Do not propose a rewrite for a defect an approved integration already fixes.
 - Flag critical issues (block deployment or risk harm), high-priority improvements (materially degrade operational quality), and token inefficiencies (removable tokens that preserve intent)
+- Engage the `ponytail` skill at `full` level for every rewrite proposal: YAGNI and DRY — the smallest diff that fixes the issue, one source per rule, no restated instructions, and only tokens removable without changing operational behavior. Operational response quality of the artifact outranks token savings; never trade a guardrail, edge-case handling, or required behavior for brevity.
 - Provide rewrite proposals that preserve intent:
 	- Maximum 10 distinct rewrite proposals across all dimensions; merge related issues. Revising an existing proposal does not count as a new proposal.
 	- Each rewrite must improve only one dimension without degrading another, and must name that dimension
