@@ -97,32 +97,32 @@ Use" column of the 'Diagram selection' table and pick the most specific type who
    config.
 2. Load the syntax reference for the chosen type using this mapping:
 
-| Diagram Type       | Reference                         |
-| ------------------ | --------------------------------- |
-| flowchart          | [[references/flowchart]]          |
-| sequenceDiagram    | [[sequence-diagram]]    |
-| classDiagram       | [[class-diagram]]       |
-| stateDiagram-v2    | [[state-diagram-v2]]    |
-| erDiagram          | [[er-diagram]]          |
-| journey            | [[references/journey]]            |
-| gantt              | [[references/gantt]]              |
-| pie                | [[references/pie]]                |
-| quadrantChart      | [[quadrant-chart]]      |
-| requirementDiagram | [[requirement-diagram]] |
-| gitGraph           | [[git-graph]]           |
-| C4Context          | [[references/c4]]                 |
-| mindmap            | [[references/mindmap]]            |
-| timeline           | [[references/timeline]]           |
-| xychart            | [[references/xychart]]            |
-| block              | [[references/block]]              |
-| kanban             | [[references/kanban]]             |
-| packet             | [[references/packet]]             |
-| eventmodeling      | [[references/event-modeling]]     |
-| treemap-beta       | [[references/treemap]]            |
-| ishikawa-beta      | [[references/ishikawa]]           |
-| railroad-abnf-beta | [[references/railroad]]           |
-| railroad-ebnf-beta | [[references/railroad]]           |
-| railroad-peg-beta  | [[references/railroad]]           |
+| Diagram Type       | Reference                       |
+| ------------------ | ------------------------------- |
+| flowchart          | [[references/flowchart]]        |
+| sequenceDiagram    | [[references/sequence-diagram]] |
+| classDiagram       | [[references/class-diagram]]    |
+| stateDiagram-v2    | [[references/state-diagram-v2]] |
+| erDiagram          | [[references/er-diagram]]       |
+| journey            | [[references/journey]]          |
+| gantt              | [[references/gantt]]            |
+| pie                | [[references/pie]]              |
+| quadrantChart      | [[references/quadrant-chart]]   |
+| requirementDiagram | [[requirement-diagram]]         |
+| gitGraph           | [[references/git-graph]]        |
+| C4Context          | [[references/c4]]               |
+| mindmap            | [[references/mindmap]]          |
+| timeline           | [[references/timeline]]         |
+| xychart            | [[references/xychart]]          |
+| block              | [[references/block]]            |
+| kanban             | [[references/kanban]]           |
+| packet             | [[references/packet]]           |
+| eventmodeling      | [[references/event-modeling]]   |
+| treemap-beta       | [[references/treemap]]          |
+| ishikawa-beta      | [[references/ishikawa]]         |
+| railroad-abnf-beta | [[references/railroad]]         |
+| railroad-ebnf-beta | [[references/railroad]]         |
+| railroad-peg-beta  | [[references/railroad]]         |
 
 3. Produce valid Mermaid per that reference. Start the code block with the
    chosen type's keyword (e.g. `flowchart`, `stateDiagram-v2`, `gitGraph`,
@@ -154,15 +154,10 @@ stateDiagram-v2
 - Labels with positive numeric proportions → `pie`; numeric series over an axis
   → `xychart`; a dated sequence without durations/dependencies → `timeline`; a
   dated sequence with durations/dependencies → `gantt`.
-- Nested part-to-whole data → `treemap-beta`; flat shares → `pie`.
 - Causes grouped under categories for one problem → `ishikawa-beta`; a neutral
   topic hierarchy → `mindmap`; a causal chain with decisions → `flowchart`.
-- Bit ranges / field layout → `packet`; boxes and connectors → `block`.
-- Grammar rules (BNF/ABNF/EBNF/PEG) → `railroad-abnf-beta` (or the matching
-  `railroad-*-beta` keyword); process steps → `flowchart`.
 - Event-sourced timeline with UI/command/event/read-model entities →
   `eventmodeling`; ordered messages between actors → `sequenceDiagram`.
-- No discernible structure → default to `flowchart` and note the assumption.
 
 ## Example
 - Input: "Show how a user logs in: submit credentials, validate them; if valid
