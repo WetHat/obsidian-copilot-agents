@@ -1,11 +1,7 @@
 ---
 name: triage-inbox
-description: Summarize unread Outlook mail into grouped triage sections,
-  flagging expired deadlines and obsolete mail. Use when the user asks to
-  triage, review, or summarize their inbox or unread email; not for searching
-  for a specific message, drafting replies, or acting on mail.
-compatibility: Requires the `ms365` MCP server (mail preset) with a signed-in
-  Microsoft account. Read-only mail access is sufficient.
+description: Summarize Outlook mail into grouped triage sections, flagging expired deadlines and obsolete mail. Use when the user asks to triage, review, or summarize their inbox or unread email; not for searching for a specific message, drafting replies, or acting on mail.
+compatibility: Requires the `ms365` MCP server (mail preset) with a signed-in Microsoft account. Read-only mail access is sufficient.
 metadata:
   copilot-enabled-agents: copilot,opencode
 ---
@@ -17,32 +13,33 @@ metadata:
 One Markdown report in chat, no preamble:
 
 ```markdown
-**Inbox triage — <N> unread** <coverage note>
+**Inbox triage — <N> messages, <U> unread** <coverage note>
 
 ### Act now
-- **<Sender>** — <Subject> — <ask>; <deadline>. <flags> - [open](<link to mail>)
+- [ ] **<Sender>** — <Subject> — <ask>; <deadline>. <flags> - [open](<link to mail>)
 
 ### Reply
-- **<Sender>** — <Subject> — <reason>; <date>. <flags> - [open](<link to mail>)
+- [ ] **<Sender>** — <Subject> — <reason>; <date>. <flags> - [open](<link to mail>)
 
 ### Read
-- **<Sender>** — <Subject> — <reason>; <date>. <flags> - [open](<link to mail>)
+- [ ] **<Sender>** — <Subject> — <reason>; <date>. <flags> - [open](<link to mail>)
 
 ### Obsolete
 - **<Sender>** — <Subject> — <what expired>; <date>. <flags> - [open](<link to mail>)
 
 ### Bulk
-<M> messages: <themes>. Notable: <up to three subjects>.
+- [ ] **<Sender>** — <Subject>; <date>. <flags> - [open](<link to mail>)
 ```
 
 - Omit empty groups and headings.
-- `<coverage note>` only when older unread mail was not read:
-  `(newest 20 of 34; 14 older unread not read)`.
-- `<N>` is the total unread count; when fewer than 20 messages return, it is
-  the number returned.
+- `<coverage note>` only when older mail was not read:
+  `(newest 20 of 34; 14 older not read)`.
+- `<N>` is the total message count in the Inbox and `<U>` the total unread
+  count; when fewer than 20 messages return, `<N>` is the number returned.
 - `<M>` is the number of messages assigned to Bulk, counted before collapsing.
-- Flags: `[attachment]`, `[high importance]`, `[N new in thread]`,
+- Flags: `[read]`, `[attachment]`, `[high importance]`, `[N new in thread]`,
   `[preview only]`, `[truncated]`, `[date unclear]`.
+- `[read]` when the message is already read; an unread entry carries no flag.
 - `<link to mail>` is the message's `webLink`; when `webLink` is
   unavailable, omit the link.
 - `[high importance]` when `importance` is `high`.
@@ -54,7 +51,7 @@ One Markdown report in chat, no preamble:
 
 ## Input
 
-No parameters; reads the signed-in Outlook Inbox.
+No parameters; reads the signed-in Outlook Inbox, read and unread mail alike.
 
 ## Requirements
 
@@ -69,30 +66,35 @@ No parameters; reads the signed-in Outlook Inbox.
 
 ## Process
 
-1. Read the newest unread mail in one call: `ms365_read-mail-text` with
-   `folderId: "inbox"`, `filter: "isRead eq false"`, `top: 20`,
-   `maxChars: 2000`.
-2. Resolve every message's link, conversation ID, and importance in one call:
-   `ms365_list-mail-folder-messages` with `mailFolderId: "inbox"`,
-   `filter: "isRead eq false"`,
-   `select: "id,webLink,conversationId,importance"`,
+1. Read the newest mail in one call: `ms365_read-mail-text` with
+   `folderId: "inbox"`, `top: 20`, `maxChars: 2000`.
+2. Resolve every message's link, conversation ID, importance, and read state
+   in one call: `ms365_list-mail-folder-messages` with
+   `mailFolderId: "inbox"`,
+   `select: "id,webLink,conversationId,importance,isRead"`,
    `orderby: "receivedDateTime desc"`, `top: 20`, `count: true`.
-   Map each `id` to its `webLink`, `conversationId`, and `importance`; if 20
-   return, record `@odata.count` for the header and coverage note. Do
-   not read older messages unless asked.
+   Map each `id` to its `webLink`, `conversationId`, `importance`, and
+   `isRead`; if 20 return, record `@odata.count` for the header and coverage
+   note. Then get the unread total with one count-only call
+   (`mailFolderId: "inbox"`, `filter: "isRead eq false"`, `select: "id"`,
+   `top: 1`, `count: true`) and read `@odata.count`. Do not read older
+   messages unless asked.
 3. If the read call exceeds the server limit, list
-   the newest 20 unread IDs with `ms365_list-mail-folder-messages`
-   (`mailFolderId: "inbox"`, `filter: "isRead eq false"`,
-   `select: "id,subject,from,receivedDateTime,bodyPreview,hasAttachments,importance,conversationId,webLink"`,
+   the newest 20 messages with `ms365_list-mail-folder-messages`
+   (`mailFolderId: "inbox"`,
+   `select: "id,subject,from,receivedDateTime,bodyPreview,hasAttachments,importance,conversationId,webLink,isRead"`,
    `orderby: "receivedDateTime desc"`, `top: 20`, `count: true`) and read them
    with `ms365_read-mail-text` (`messageIds`, batches of 10, `maxChars: 1200`).
-   Build the link map and record `@odata.count` from this response.
+   Build the link and read-state maps and record `@odata.count` from this
+   response, plus the unread total as in step 2.
 4. Collapse messages with the same `conversationId`, or the same sender and
    subject, into one entry; keep the newest and mark `[N new in thread]`,
-   where `N` is the number of messages collapsed into the entry.
+   where `N` is the number of messages collapsed into the entry. The entry is
+   `[read]` only when its newest message is read.
 5. Compare every explicit date with today's local date. A date before today is
    expired; today is not.
-6. Assign each entry to the first group it matches:
+6. Assign each entry to the first group it matches; read state never decides
+   the group:
    - **Obsolete** — the stated action is no longer possible: an expired voucher
      or offer, a past meeting invitation, or a past-date reminder.
    - **Act now** — a stated deadline within three days; a meeting invitation
@@ -102,23 +104,24 @@ No parameters; reads the signed-in Outlook Inbox.
    - **Reply** — a question or request expecting an answer, with no near
      deadline.
    - **Read** — a status update, FYI, or notification needing no action and not
-     bulk.
+     bulk; an account, billing, quota, spend or credential alert is Read, not
+     Bulk, however automated.
    - **Bulk** — a newsletter, marketing mail, receipt, shipping notice, social
-     notification, or other automated mail with no personal content.
+     notification, or other automated mail with no personal content, but never
+     an account, billing, quota, spend or credential alert.
 7. Order each group newest first. Write entries as
    `**Sender** — Subject — ask; deadline.` Use the display name; add the
    address only on a name collision. Keep the subject verbatim, minus
    `Re:`/`Fwd:`. State the ask in one clause, or `no clear ask`. For Reply/Read
    use the reason and message date; for Obsolete use what expired and its date.
-8. Write Bulk as one line: count, themes, and up to three subjects that look
-   personal or time-sensitive.
-9. Emit the report and stop.
+8. Emit the report and stop.
 
 ## Success Criteria
 
 Before emitting, check against the contract, fix breaches, and recheck:
 
 - [ ] Every entry sits in exactly one group; no message appears twice.
+- [ ] `[read]` appears on every read entry and on no unread one.
 - [ ] No sender, subject, ask, deadline, or count is invented; a missing fact
   carries its flag.
 - [ ] Every Obsolete entry names its expired action and date.
@@ -133,7 +136,7 @@ Before emitting, check against the contract, fix breaches, and recheck:
   Stop; do not search the vault or the web for mail.
 - Tools absent (Quick Chat, editor, or no `ms365` server) → reply
   `Mail triage requires Agent Chat with the ms365 MCP server.` Stop.
-- No unread mail → reply `Nothing to do in Inbox.` Stop.
+- No mail in the Inbox → reply `Nothing to do in Inbox.` Stop.
 - A body is `truncated: true` → triage from the visible text and add
   `[truncated]`.
 - No readable body (attachment-only mail, calendar invite) → triage from
