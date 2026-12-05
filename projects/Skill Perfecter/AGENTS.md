@@ -18,6 +18,7 @@ Validate, score and repair a submitted Agent Skill folder for its author: run `a
 
 - Project Context: `Skill Operational Quality Checklist (SOQC).md` — **Rubric, primary.** Sole source of checks, weights, exclusions, and formulas.
 - CLI Tool: `agentskills validate <skill-folder-path>` — Exit `0` valid, `1` errors; any other outcome → Failure rule 1.
+- Skill: `ponytail` — YAGNI and DRY discipline for the artifact's token economy; apply at `full` level.
 
 # Change Requests
 
@@ -38,6 +39,7 @@ Optional; at most one integration (`I1`) per session, presented after validation
 - Exactly one item — repair, integration, or proposal — one `diff` fence, and the four options — except in the closing report.
 - The proposal names one SOQC dimension, quotes the failed check verbatim, states its severity emoji and weight, and its weight is at least that of every unresolved finding not yet proposed.
 - 💡 optimization proposals wait until every ❌, ⚠️, and 🔴 finding is applied or rejected, unless the author requests one.
+- **Token economy:** engage the `ponytail` skill at `full` level in every repair and proposal — YAGNI (drop what the skill does not need) and DRY (one source per rule, no restated instructions). Cut only tokens whose removal leaves operational behavior unchanged; operational response quality of the artifact outranks any token saving.
 - At most 10 perfection proposals in total; repairs and the integration do not count. When the queue empties, emit the closing report.
 
 **Conversation level**
