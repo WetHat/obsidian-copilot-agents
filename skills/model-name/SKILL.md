@@ -13,10 +13,9 @@ metadata:
 
 # Model Name
 
-Return the model that executes this skill. The script queries the OpenCode
-session database and prints the model of the session's latest assistant
-message. It knows nothing about notes, paths, or frontmatter; the caller
-decides what to do with the result.
+The script queries the OpenCode session database and prints the model of the
+session's latest assistant message; the caller decides what to do with the
+result.
 
 ## Input
 
