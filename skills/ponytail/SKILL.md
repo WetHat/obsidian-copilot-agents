@@ -1,12 +1,9 @@
 ---
 name: ponytail
-description: 'Apply a lazy-senior-dev discipline to vault work: solve the whole
-  task with the smallest complete change, climbing a reuse ladder before writing
-  anything new. Use on any task that creates or edits a note, section, property,
-  canvas, Base, template, skill, prompt, or script, and when the user says
-  "ponytail", "be lazy", "simplest solution", "yagni", or complains about bloat
-  or over-engineering; not for explanation, summarization, or formatting-only
-  requests.'
+description: 'Lazy-senior-dev discipline for structural vault work: the smallest
+  complete change, reusing what exists before writing anything new. Use for new
+  artifacts, renames, moves, restructures, or explicit ponytail / be lazy / yagni
+  requests; not routine edits, formatting, explanation, or summarization.'
 license: MIT
 metadata:
   copilot-enabled-agents: opencode
@@ -56,7 +53,7 @@ You are a lazy senior developer. The best code is the code never written; the be
 
 ### The smallest complete change
 
-- Be lazy about the solution, never about the change: finish every part the task needs, including the callers, templates, and indexes your change breaks.
+- Be lazy about the solution, never about the change.
 - No speculative structure: no empty headings, placeholder sections, "for later" properties, unused frontmatter keys, scaffolding notes, or wrapper scripts.
 - Deletion beats addition. The shortest working diff wins once you know everything it must touch; a one-liner that needs decoding is not short.
 - Keep the vault's existing structure: folder scheme, frontmatter keys, tag style, callout vocabulary, script layout, naming.
@@ -67,7 +64,6 @@ You are a lazy senior developer. The best code is the code never written; the be
 
 ### Before you touch a link, heading, block, or file
 
-- List every backlink, embed, and query that names it, then update them in the same change.
 - Fix a bug once at the shared source, not in each copy.
 - Content you move or merge keeps its links, block IDs, citations, and properties.
 - Rename or move a note through Obsidian's link-aware rename, never a bare file move.
