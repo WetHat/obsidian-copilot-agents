@@ -3,7 +3,7 @@ copilot-command-context-menu-enabled: false
 copilot-command-slash-enabled: true
 copilot-command-context-menu-order: 425
 copilot-command-model-key: ""
-copilot-command-last-used: 1794384741771
+copilot-command-last-used: 1796195277973
 ---
 # Task
 
@@ -67,13 +67,6 @@ Review the active note (`{activeNote}`) for content no longer true today: strike
 - Confirm before: touching any other note, deleting struck text, renaming or moving files.
 - Quote only the struck span (≤15 words); keep other personal detail and credentials out of the reply.
 - This is the only approval policy.
-
-# Resources
-
-- Skill `obsidian-markdown` — `~~`, frontmatter, property syntax; load before editing.
-- Skill `obsidian-cli` — `property:read` / `property:set`; on failure, edit the frontmatter line.
-- `windmill_scrape_markdown_article(url)` → article Markdown | failure → skip the source-shift tier.
-- `firecrawl_firecrawl_search(query)` → results | failure or off-topic → leave the claim unmarked.
 
 # Example
 

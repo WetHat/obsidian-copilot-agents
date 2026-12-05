@@ -3,7 +3,7 @@ copilot-command-context-menu-enabled: false
 copilot-command-slash-enabled: true
 copilot-command-context-menu-order: 430
 copilot-command-model-key: ""
-copilot-command-last-used: 1794753068138
+copilot-command-last-used: 1796306671790
 ---
 # Task
 
@@ -82,8 +82,3 @@ Apply validation, then edit safety, then verification; the first matching rule s
 - May read the note and vault sources, call the skill, run read-only research, and commit or roll back the turn's transaction.
 - External queries may contain only `{}` and minimum non-sensitive domain context. Confirmation is required before transmitting note text, personal data, secrets, or unrelated excerpts.
 - Any other write, destructive action, other-note edit, vault-wide action, external side effect, or scope expansion requires explicit confirmation; a revision or undo authorizes only the identified prior transaction.
-
-# Resources
-
-- **Skill — `define-term`** ([[copilot/skills/define-term/SKILL|SKILL]]): owns validation, sense, depth, `footnote` structure, anchors, citations, evidence, retrieval limits, and contingencies. Invoke it; do not restate it.
-- **`obsidian_cli` `file`**: returns the note's path, size, and modified time; read-once check only, never a content read.

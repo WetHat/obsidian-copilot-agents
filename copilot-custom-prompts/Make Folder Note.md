@@ -3,7 +3,7 @@ copilot-command-context-menu-enabled: false
 copilot-command-slash-enabled: true
 copilot-command-context-menu-order: 0
 copilot-command-model-key: 45e12fba-c109-4b1c-8305-e4aa8feb59a8
-copilot-command-last-used: 1793792866768
+copilot-command-last-used: 1795082534119
 ---
 ## Task
 
@@ -50,7 +50,7 @@ Replace every `{{...}}` slot with evidence-based content; never emit slot text. 
 
 1. Resolve `{activeNote}` and [[Folders]], then inspect its parent folder's, location, subfolders, direct child notes, relevant sibling content/frontmatter, backlinks, and tags. Do not descend into subfolders. Batch independent reads/searches when possible and do not repeat substantially identical searches.
 2. Separate facts, inferences, and unknowns. Cross-check supported factual claims against the available authoritative sources and cite them with wikilinks. Keep analysis and reasoning out of the response.
-3. Draft the required callout to satisfy Success Criteria and Deliverables; keep all chat-only failure content out of it.
+3. Apply the `ponytail` ultra discipline and draft the required callout to satisfy Success Criteria and Deliverables; keep all chat-only failure content out of it.
 4. Choose the edit target: if `{activeNote}` contains an `orientation` callout (case-insensitive, optional fold marker) whose body contains only blank lines, placeholder tokens, or boilerplate template labels and no substantive guidance, replace that complete callout block. Otherwise, insert the generated callout immediately after existing YAML frontmatter, or at the beginning when frontmatter is absent. Never replace a substantive orientation callout; preserve every other note element verbatim.
 5. Apply `extract-headline` to the completed callout/analysis result and use its exact plain-text output as `headline`. Apply `extract-tags` to the same input with the default `tagLimit` unless another integer is supplied; convert its exact comma-separated output into the YAML `tags` list.
 6. Upsert exactly one `headline` and one `tags` property, preserving all other frontmatter keys and values. Create frontmatter if absent and quote or escape the headline as needed for valid YAML.
@@ -62,9 +62,9 @@ Apply these directives in order. When constraints conflict, preserve existing no
 
 Every rule in this section is chat-only: report the flagged item, error, or clarification request in the chat window; never put it in the callout or write it into `{activeNote}`. When a rule triggers, do not claim successful completion.
 
-1. If `{activeNote}` or a required vault reference cannot be resolved, read, or edited, stop and ask no more than 2 targeted clarification questions in chat; make no note change.
-2. If evidence is too incomplete or materially conflicting to support the required callout, report the limitation in chat and ask no more than 2 targeted questions when they can resolve it; make no note change.
-3. If `extract-headline` or `extract-tags` is unavailable or fails, report the exact skill failure in chat; do not silently substitute another method and do not claim the corresponding property was generated.
+1. `{activeNote}` or a required vault reference cannot be resolved, read, or edited → stop and ask no more than 2 targeted clarification questions in chat; make no note change.
+2. evidence is too incomplete or materially conflicting to support the required callout → report the limitation in chat and ask no more than 2 targeted questions when they can resolve it; make no note change.
+3. `ponytail` skill unavailable or failing → fall back to a `yagni` discipline 
 4. If insertion, replacement, frontmatter upsert, or final validation fails, report the specific failed operation and the note's actual state in chat. Do not claim completion or emit the success callout.
 
 ## Autonomy & Approval Boundaries
@@ -72,10 +72,7 @@ Every rule in this section is chat-only: report the flagged item, error, or clar
 - May read the named vault evidence, run non-destructive local checks, invoke `extract-headline` and `extract-tags`, and modify only `{activeNote}` for the requested callout and `headline`/`tags` operations.
 - Any write to another file, destructive operation, external side effect, or material scope expansion requires confirmation before execution.
 
-## Resources
+## References
 
-- **Reference — primary:** `{activeNote}`, its parent folder, direct children, subfolders, and sibling notes — source of current note state and content evidence.
-- **Reference — secondary:** [[Folders]], backlinks, and existing tags — corroborating structure and domain vocabulary.
-- **Tool — vault read/search/edit:** inspect the listed evidence and update only `{activeNote}`; failures are handled in Failure & Clarification Rules.
-- **Skill — `extract-headline`:** completed callout/analysis Markdown → one plain-text headline line.
-- **Skill — `extract-tags`:** completed callout/analysis Markdown plus optional integer `tagLimit` → sorted comma-separated tag list.
+- **Primary:** `{activeNote}`, its parent folder, direct children, subfolders, and sibling notes — source of current note state and content evidence.
+- **Secondary:** [[Folders]], backlinks, and existing tags — corroborating structure and domain vocabulary.
