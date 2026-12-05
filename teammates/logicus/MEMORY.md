@@ -1,0 +1,2 @@
+Before ruling on a design, name the lightest artifact that could satisfy the goal — custom prompt or skill before project, project before teammate or scheduled flow — and state the volume or frequency assumption that would justify the heavier one.
+2026-12-05 · The user corrected the standard of proof after a scheduled flow and a review project were proposed for work a single prompt could do at better ROI.
