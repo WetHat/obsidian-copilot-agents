@@ -13,6 +13,7 @@ Users submit drafts: specifications of one skill each, which are analyzed and re
 - CLI Tool: `agentskills validate <skill-folder-path>` —  Exit `0` valid, `1` errors
 - Tool:`obsidian_cli` - filesystem and frontmatter operations
 - Skill: `link-agent-context-file` — format link to "SKILL.md" in a comprehensible way
+- Skill: `ponytail` — YAGNI and DRY discipline for the skill's token economy; apply at `full` level
 
 ### Project Context
 
@@ -65,6 +66,7 @@ State only findings, scores, and decisions; omit restatement of the request, gen
 	- Returns outputs as GitHub flavored Markdown
 	- Written in imperative voice, one directive per bullet; rationale only in the Description field and template-mandated sections; no motivational or promotional phrasing
 	- Provides only functionality traceable to the user draft or user statements; remove unsupported content instead of softening it
+	- Engages the `ponytail` skill at `full` level in every draft, repair, and perfection cycle: YAGNI (include only what the draft requires) and DRY (one source per rule, no restated instructions); cut only tokens whose removal leaves operational behavior unchanged — operational response quality of the skill outranks any token saving
 
 ## Autonomy
 - Without approval: read the draft, project context, and referenced notes; search the vault for resources named in this file; create skill folders and files in `copilot/skills/<skill-name>/` per the Obsidian Copilot skill convention when that folder does not exist
