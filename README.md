@@ -2,18 +2,18 @@ Prompts, skills, teammates, and project instructions for the [Obsidian Copilot](
 
 This repository is a curated collection of reusable AI-assistant assets for use inside an Obsidian vault. The inventories below mirror the tracked contents of the repository.
 
-- **Skills** — 16 parameterized, self-contained `SKILL.md` folders and 1 single-file prompt asset that extend the Copilot agent with specialized capabilities.
-- **Custom prompts** — 37 slash-command and context-menu prompts for common writing, rewriting, and analysis tasks.
+- **Skills** — 17 parameterized, self-contained `SKILL.md` folders that extend the Copilot agent with specialized capabilities.
+- **Custom prompts** — 40 slash-command and context-menu prompts for common writing, rewriting, and analysis tasks.
 - **Projects** — 6 persistent project workspaces, each with standing instructions and its own context inclusions.
-- **Teammates** — 3 standing roles, each with its own instruction, model, and remembered rules.
+- **Teammates** — 6 standing roles, each with its own instruction and model; some also keep remembered rules.
 
 # Repository Structure
 
 ```text
-├── skills/                       # 16 SKILL.md skill folders + 1 single-file prompt asset
-├── copilot-custom-prompts/       # 37 slash-command / context-menu prompts
+├── skills/                       # 17 SKILL.md skill folders
+├── copilot-custom-prompts/       # 40 slash-command / context-menu prompts
 ├── projects/                     # 6 Copilot projects (project.md + AGENTS.md + CLAUDE.md)
-├── teammates/                    # 3 teammate profiles (instructions.md + face.webp)
+├── teammates/                    # 6 teammate profiles (instructions.md + face.webp, plus MEMORY.md where present)
 ├── scripts/mcp-call.ps1          # Generic caller for remote MCP tools
 ├── system-prompts/               # Migrated custom system prompt
 ├── .gitignore                    # Excludes local-only assets (see below)
@@ -28,8 +28,8 @@ No MCP configuration file is tracked. The servers the assets expect are register
 | Server | Type | Launch | Used by |
 | --- | --- | --- | --- |
 | `windmill` | remote | `http://localhost/api/mcp/w/obsidian/mcp` | `clarify-request`, `define-term`, `Bookmark`, `Upsert Note Expiration`, `Upsert Note Type`, `Classify Note` |
-| `docker-mcp` | local | `docker mcp gateway run --profile obsidian` | `openweather-forecast` |
-| `firecrawl` | local | `npx -y firecrawl-mcp` | `define-term`, `Upsert Note Expiration` |
+| `docker-mcp` | local | `docker mcp gateway run --profile obsidian` | `deep-research` (Wolfram/Wikipedia tools) |
+| `firecrawl` | local | `npx -y firecrawl-mcp` | `deep-research`, `define-term`, `Upsert Note Expiration` |
 | `ms365` | local | `npx -y @softeria/ms-365-mcp-server --preset mail,onenote` | `triage-inbox` |
 
 The vault also registers a `winget` server (`WindowsPackageManagerMCPServer.exe`), which no tracked asset references. Several skills additionally depend on the `obsidian_cli` tool for indexed vault state and frontmatter writes.
@@ -41,16 +41,16 @@ The vault also registers a `winget` server (`WindowsPackageManagerMCPServer.exe`
 `.gitignore` keeps vault-specific material out of this repository, so cloning it does not provide:
 
 - `copilot.md`, `memory/`, and `copilot-conversations/` — the vault index note, saved memories, and archived agent conversation transcripts.
-- The Copilot Plus CLI skills: `copilot-web-search`, `copilot-web-fetch`, `copilot-youtube-transcript`, and `copilot-fetch-x`.
-- The upstream MIT-licensed Obsidian skills: `obsidian-markdown`, `obsidian-bases`, `json-canvas`, and `obsidian-cli`.
-- The local Miyo skills (`miyo-parse`, `miyo-search`) and the publish integrations (`symposium-publish`, `openartifacts-*`).
+- The Copilot Plus CLI skills present in this vault: `copilot-web-search`, `copilot-web-fetch`, and `copilot-youtube-transcript`; `copilot-fetch-x` is ignored but absent.
+- The upstream MIT-licensed Obsidian skills present in this vault: `obsidian-markdown`, `obsidian-bases`, and `json-canvas`; `obsidian-cli` is ignored but absent.
+- The local Miyo skills (`miyo-parse`, `miyo-search`) and the publish integrations (`symposium-publish`, `openartifacts-*`) are ignored here and currently absent even locally.
 - Anything matching `*_legacy*`, and per-project build artifacts under `projects/*/outputs/`.
 
 A working vault therefore shows more folders under `skills/` than this repository tracks. The counts and tables below describe only the tracked set.
 
 # Skills
 
-Skills live in `skills/`. Directory-based skills contain a `SKILL.md` and, where needed, cross-platform CLI wrapper scripts or `references/` files. The directory also contains one standalone `.md` prompt asset, listed separately below.
+Skills live in `skills/`. Each tracked skill is a folder containing a `SKILL.md` and, where needed, cross-platform CLI wrapper scripts or `references/` files.
 
 ## Obsidian Canvas and Diagrams
 
@@ -67,7 +67,8 @@ Skills live in `skills/`. Directory-based skills contain a `SKILL.md` and, where
 | --- | --- |
 | `define-term` | Define a term, abbreviation, or acronym in the sense fixed by the chat context, at the requested depth, as a plain section, cited footnote, or `[!def]` callout. Ships `references/examples.md`. |
 | `extract-headline` | Generate a single, objective one-sentence headline from Markdown input. |
-| `extract-tags` | Extract unique, semantically central tags from Markdown input. |
+| `extract-tags` | Extract unique, semantically central tags from Markdown input. Ships `references/tag-grammar.md` and `references/worked-examples.md`. |
+| `humanize-prose` | Audit and rewrite English prose to remove AI writing tells without changing its claims or voice — staged contrasts, one-line closers, forced triads, inflated significance, sales language, chatbot residue, decorative formatting. Ships `references/patterns.md`. |
 | `smart-brevity-summary` | Summarize notes or sections as a smart-brevity callout with a Tease, Lede, Why it matters, and optional Go Deeper links. |
 | `link-agent-context-file` | Format a link to a `SKILL.md`, `AGENTS.md`, or `CLAUDE.md` file as a wikilink aliased to its parent folder name. Ships `.cmd`, `.sh`, and `.ps1` launchers. |
 
@@ -75,7 +76,7 @@ Skills live in `skills/`. Directory-based skills contain a `SKILL.md` and, where
 
 | Skill | Description |
 | --- | --- |
-| `clarify-request` | Audit a request for material ambiguity, interview the user, and record the resolutions that ground it before execution. Calls `windmill_audit_request`; slash-enabled but manual-only (`opencode/autoinvoke: false`). |
+| `clarify-request` | Audit a request for material ambiguity and return a gain-ranked questionnaire of questions, options, and one flagged default, for a caller to interview and record. Calls `windmill_audit_request`. |
 | `explain-code` | Explain a code snippet, script, query, configuration, or regular expression step by step, tuned to a detail mode and audience level. |
 | `model-name` | Report the model executing the current OpenCode session, resolved from `OPENCODE_SESSION_ID` by querying the OpenCode session database. Ships `.cmd` and `.ps1` launchers. |
 | `ponytail` | Apply a lazy-senior-dev discipline to vault work: solve the whole task with the smallest complete change, climbing a reuse ladder before writing anything new. Vendored from an upstream MIT-licensed skill. |
@@ -84,28 +85,20 @@ Skills live in `skills/`. Directory-based skills contain a `SKILL.md` and, where
 
 | Skill | Description |
 | --- | --- |
+| `deep-research` | Conduct deep, multi-agent research on complex topics by spawning parallel subagents that independently search, analyze, and synthesize — broad surveys, multi-angle investigations, and exhaustive comparisons, not simple factual lookups. Requires the `subagent` tool and the Firecrawl web tools. Vendored from Google Gemini (Apache-2.0, `gemini-original` v1.0.1). |
 | `find-web-resources` | Find web resources for Markdown content and return them as descriptive Markdown links, up to a requested count. |
 
 ## Integrations
 
 | Skill | Description |
 | --- | --- |
-| `openweather-forecast` | Produce a weather forecast for a location through the OpenWeatherMap MCP server in the Docker MCP Toolkit. |
 | `triage-inbox` | Summarize unread Outlook mail into grouped triage sections, flagging expired deadlines and obsolete mail. Requires the `ms365` MCP server with a signed-in Microsoft account. |
-
-## Single-File Prompt Asset
-
-`skills/` also holds one standalone Markdown asset. It is not a `SKILL.md` skill: it declares a `## Task`, `## Signature`, and `## Parameters` contract and is invoked through the `|>` skill-invocation operator documented in `system-prompts/`.
-
-| Asset | Description |
-| --- | --- |
-| `GroupListByTheme.md` | Organize a flat Markdown list into thematic groups under minimal, conventional headings. |
 
 Three tracked skill folders ship CLI wrappers: `canvas-content` and `link-agent-context-file` provide `.cmd`, `.sh`, and `.ps1` launchers, and `model-name` provides `.cmd` and `.ps1`. Each `SKILL.md` documents its own invocation.
 
 # Custom Prompts
 
-`copilot-custom-prompts/` contains 37 prompts for Copilot's slash command and note context menu. Each file carries Copilot frontmatter — `copilot-command-slash-enabled`, `copilot-command-context-menu-enabled`, and `copilot-command-model-key` — so a prompt can be exposed on either surface and pinned to a specific model. Of the 37, 23 are slash-enabled, 19 are context-menu-enabled (5 on both surfaces), and 28 pin a model — 20 by provider/model string and 8 by model UUID.
+`copilot-custom-prompts/` contains 40 prompts for Copilot's slash command and note context menu. Each file carries Copilot frontmatter — `copilot-command-slash-enabled`, `copilot-command-context-menu-enabled`, and `copilot-command-model-key` — so a prompt can be exposed on either surface and pinned to a specific model. Of the 40, 26 are slash-enabled, 18 are context-menu-enabled (4 on both surfaces), and 28 pin a model — 20 by provider/model string and 8 by model UUID.
 
 Filenames use emoji prefixes as a visual grouping cue in the Copilot UI:
 
@@ -113,7 +106,7 @@ Filenames use emoji prefixes as a visual grouping cue in the Copilot UI:
 | --- | --- | --- |
 | 🎓 | 3 | Analysis and learning — archetype LLM ranking, article evaluation, image prompts. |
 | 🖊️ | 13 | Writing, rewriting, and transformation — rewrite variants (longer, shorter, tweet, structured Markdown, definition, LaTeX, sorted definition list), translations, simplification, abstracts, emojification, Jeopardy-style questions. |
-| — | 21 | Note and repository tooling — frontmatter upserts for headline, tags, type, and expiration; folder notes; cited term definitions; PDF outlines, tables of contents, and takeaways; tool inventory; GitHub repo annotation; journal summaries; Flipboard sharing; bookmarking; model ranking; workload reporting; code-block and table rewrites; grammar fixes; inbox triage. |
+| — | 24 | Note and repository tooling — frontmatter upserts for headline, tags, type, and expiration; folder notes; cited term definitions; PDF outlines, tables of contents, and takeaways; tool inventory; GitHub repo annotation; journal and workload summaries; Flipboard sharing; bookmarking; model ranking; code-block and table rewrites; grammar fixes; draft clarification; code-snippet explanation; and saving conversation findings, inbox triage, and standing commitments. |
 
 The filenames in `copilot-custom-prompts/` are the authoritative prompt inventory.
 
@@ -136,15 +129,18 @@ The note names above are vault resources, not files in this repository.
 
 # Teammates
 
-`teammates/` holds 3 standing roles. Each folder contains an `instructions.md` — frontmatter with `name`, `title`, `face`, and a `model` object (`baseModelId` plus `effort`) — and the `face.webp` avatar it references.
+`teammates/` holds 6 standing roles. Each folder contains an `instructions.md` — frontmatter with `name`, `title`, and a `model` object (`baseModelId` plus `effort`), with `face: face.webp` declared in most — and a `face.webp` avatar. `logicus` and `vector` also keep a remembered-rules `MEMORY.md`.
 
 | Teammate | Role | Model |
 | --- | --- | --- |
+| `Astra` | Divergent ideator and reframer — expands the possibility space with alternatives, framings, metaphors, and cross-domain parallels; explores without judging. | `openai/gpt-6.1-terra`, high effort |
 | `Kit` | Turns sketches into polished Obsidian prose, and revises on request. | `openai/gpt-6.1-terra`, high effort |
-| `Tess` | Diagram and concept-map designer; routes to `mermaid-diagram`, `compile-cmap`, and `json-canvas`. | `openai/gpt-6.2-sol`, high effort |
-| `Vector` | Adversarial reviewer and stress-tester; reviews artifacts without editing them. | `openai/gpt-6.2-sol`, high effort |
+| `Logicus` | Arbitration and formal reasoning — weighs competing claims and decides which position the evidence best supports, stating what would overturn it. | `openai/gpt-6.1-terra`, high effort |
+| `Sable` | Deterministic systems architect — turns ideas into structures that can be built, checked, and maintained, and judges whether an existing structure is sound. | `openai/gpt-6.1-terra`, high effort |
+| `Tess` | Diagram and concept-map designer; routes to `mermaid-diagram`, `compile-cmap`, and `json-canvas`. | `openai/gpt-6.1-terra`, high effort |
+| `Vector` | Adversarial reviewer and stress-tester; reviews artifacts without editing them. | `openai/gpt-6.1-terra`, high effort |
 
-Each instruction is read at the start of every chat with that teammate, so it stays a role definition rather than a procedure: steps and reference material belong in a skill. Kit delegates diagram work to Tess through `ask_teammate`; Tess owns diagram routing while the skills own syntax, and Vector reviews what the others produce.
+Each instruction is read at the start of every chat with that teammate, so it stays a role definition rather than a procedure: steps and reference material belong in a skill. Kit delegates diagram work to Tess through `ask_teammate`; Tess owns diagram routing while the skills own syntax. Astra diverges, Sable structures, Logicus arbitrates, and Vector stress-tests — each instruction names the others' remit rather than duplicating it.
 
 # Scripts
 
@@ -159,7 +155,7 @@ pwsh copilot/scripts/mcp-call.ps1 -Tool windmill_infer_content_type -Arg 'conten
 
 # System Prompts
 
-`system-prompts/` holds the migrated custom system prompt. `Migrated Custom System Prompt.md` defines two context-specific overrides: an included "Obsidian flavored Markdown" section takes absolute precedence over conflicting formatting guidance, and the `|>` operator invokes a skill on its left operand, so `"Some text" |> ExtractTakeaways(listLimit=2)` is executed and replaced by its result before rendering. That example names an asset this repository no longer tracks; `GroupListByTheme` is the surviving single-file asset that uses the same contract.
+`system-prompts/` holds the migrated custom system prompt. `Migrated Custom System Prompt.md` defines two context-specific overrides: an included "Obsidian flavored Markdown" section takes absolute precedence over conflicting formatting guidance, and the `|>` operator invokes a skill on its left operand, so `"Some text" |> ExtractTakeaways(listLimit=2)` is executed and replaced by its result before rendering. That example names an asset this repository no longer tracks, and no tracked single-file asset currently uses the same contract.
 
 # License
 
