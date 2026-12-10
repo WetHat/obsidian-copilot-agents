@@ -3,7 +3,7 @@ copilot-command-context-menu-enabled: false
 copilot-command-slash-enabled: true
 copilot-command-context-menu-order: 50
 copilot-command-model-key: 3e166e02-ba29-4d85-9205-0ebedac5fb78
-copilot-command-last-used: 1795675527114
+copilot-command-last-used: 1796887340838
 ---
 ## Task
 
@@ -45,16 +45,15 @@ Priority order when criteria conflict: Signal density > Clarity > Completeness >
 
 Two separate output channels; routing is fixed:
 
-| Channel | May contain                                                                                    | Must never contain                                                                                            |
-| ------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| File    | the report appended to {activeNote}; upserted `headline` and `model` frontmatter properties    | status lines, flags, warnings, errors, commentary, any frontmatter change other than the `headline` and `model` upserts |
-| Chat    | status line; omission/inference/assumption flags; warnings and errors; clarification questions | any part of the report, including change summaries                                                            |
+| Channel | May contain                                                                                             | Must never contain                                                                                                                  |
+| ------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| File    | the report appended to {activeNote}; upserted `headline`, `authors`, and `model` frontmatter properties | status lines, flags, warnings, errors, commentary, any frontmatter change other than the `headline`, `authors`, and `model` upserts |
+| Chat    | status line; omission/inference/assumption flags; warnings and errors; clarification questions          | any part of the report, including change summaries                                                                                  |
 
 ### File channel
 - Content update — append the report to {activeNote}; structure per the Report template below, content rules per Success Criteria.
 - Frontmatter upsert of {activeNote}:
 	- Invoke the `extract-headline` skill on the 'Quick Overview' section content and upsert the result to `headline`.
-	- Invoke the `model-name` skill and upsert the returned model name to `model`.
 
 #### Report template
 
@@ -132,7 +131,7 @@ Safe actions, performed without asking:
 - Read {activeNote} and its embedded Bases table, and read the files the table displays.
 - Run the read-only commands `history`, `history:read`, and `diff` on those files.
 - Render canvas content with `canvas-content` and compare the two canvas renderings in memory or in scratch space outside the vault.
-- Append the finished report to {activeNote} and upsert its `headline` and `model` frontmatter properties.
+- Append the finished report to {activeNote} and upsert its `headline`, `authors`, and `model` frontmatter properties.
 
 Confirmation triggers — request confirmation in chat before performing, or decline and stop when confirmation cannot be obtained mid-run:
 
@@ -147,7 +146,6 @@ Skills:
 - `canvas-content`: a `.canvas` path or raw JSON → its Markdown rendering; current content and history-version renderings.
 - `smart-brevity-summary`: one file's Markdown → the skill's Smart-brevity callout.
 - `extract-headline`: content → a concise headline.
-- `model-name`: Name of the executing model.
 
 Tool (obsidian-cli, verified on this vault); any call error routes to Failure & Clarification Rules:
 - `history path=<path>` → path line, then one line per version: `<version>\t<YYYY-MM-DD HH:MM>\t<size>`; version 1 is newest, timestamps descending | `No history found for this file.` → no versions; classify as single-day per Directives.
