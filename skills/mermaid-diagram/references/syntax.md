@@ -25,6 +25,7 @@ Words/symbols that can break specific diagrams:
 | Breaker | Reason | Solution |
 | --- | --- | --- |
 | `%%{ }%%` inside a comment | Confuses the renderer (looks like a directive) | Avoid `{}` in `%%` comments |
+| `;` in a message or label | Ends the statement | Write `#59;` instead |
 | `end` (flowcharts, sequence diagrams) | Parsed as a block terminator | Wrap in quotes: `"end"`, `(end)`, `{end}` |
 | Nodes inside nodes (flowcharts) | Confuses the parser | Quote the outer text |
 

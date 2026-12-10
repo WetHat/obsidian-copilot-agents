@@ -69,5 +69,6 @@ sequenceDiagram
 ```
 
 ## Notes
+- `Note over` takes one actor or exactly two actors (`Note over A:` / `Note over A,B:`). Three or more actors (`Note over A,B,C:`) is a parse error — span the extremes (`Note over A,C:`) to cover actors between them, or use separate notes.
 - `activate A` / `deactivate A` or the `+` / `-` arrow suffix show lifelines.
 - `box` … `end` groups participants vertically.
