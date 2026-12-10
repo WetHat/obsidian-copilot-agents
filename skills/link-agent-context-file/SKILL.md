@@ -17,7 +17,7 @@ Turn one agent context file, or the folder that holds it, into a wikilink whose 
 
 ## Output
 
-One plain-text line, no code fence and no trailing prose:
+One plain-text line, no code fence and no trailing prose. The ordinary form is:
 
 `[[<link path>|<folder name>]]`
 
@@ -47,7 +47,7 @@ One plain-text line, no code fence and no trailing prose:
    ```
 
 3. Append `-VaultRoot "<vault root>"` when the script reports a wrong or missing vault root.
-4. Use the single line the script prints, verbatim, as the link.
+4. Use the single line the script prints as the link. Only when inserting it in a Markdown table cell, escape its alias separator as `\|`.
 5. On a non-zero exit, act on the message the script wrote to stderr; do not format the link by hand.
 
 ## Requirements
