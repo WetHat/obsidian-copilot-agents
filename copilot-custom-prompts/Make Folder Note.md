@@ -3,11 +3,11 @@ copilot-command-context-menu-enabled: false
 copilot-command-slash-enabled: true
 copilot-command-context-menu-order: 0
 copilot-command-model-key: 45e12fba-c109-4b1c-8305-e4aa8feb59a8
-copilot-command-last-used: 1795082534119
+copilot-command-last-used: 1796551739319
 ---
 ## Task
 
-Analyze the README-type note identified by `{activeNote}` and its parent folder, then produce and insert an orientation callout that recommends only note types and subject matter whose content belongs in the folder. Each run has exactly one outcome: success, in which the note is updated and only the generated callout is returned; or failure/clarification, in which the note is unchanged and the issue is reported in chat. A later request is a new run and requires rereading the current note and evidence.
+Analyze the README-type note identified by `{activeNote}` and its parent folder, then produce and insert an orientation callout that recommends only note types and subject matter whose content belongs in the folder. Each run has exactly one outcome: success, in which the note is updated and chat carries only a one-line confirmation; or failure/clarification, in which the note is unchanged and the issue is reported in chat. A later request is a new run and requires rereading the current note and evidence.
 
 ## Context
 
@@ -29,7 +29,7 @@ Analyze the README-type note identified by `{activeNote}` and its parent folder,
 
 The updated `{activeNote}` is the primary deliverable.
 
-- **Success:** return exactly the generated callout block below, without a code fence, preamble, explanation, status line, or error text.
+- **Success:** the note is updated; reply with one short line naming the note and what changed. Never reproduce the callout, any part of it, or a code fence in chat.
 - **Failure or clarification:** return only the chat-only report required by Failure & Clarification Rules; do not return any callout.
 
 Required callout shape:
@@ -44,7 +44,7 @@ Required callout shape:
 > **Decision rule:**
 > - {{What to consider when deciding whether a note belongs in this folder}}
 
-Replace every `{{...}}` slot with evidence-based content; never emit slot text. Keep the summary to no more than 3 sentences and each recommendation to one bullet. The returned callout is the completion signal; remain available for follow-up changes.
+Replace every `{{...}}` slot with evidence-based content; never emit slot text. Keep the summary to no more than 3 sentences and each recommendation to one bullet. The note write is the completion signal; remain available for follow-up changes.
 
 ## Directives
 
@@ -54,7 +54,7 @@ Replace every `{{...}}` slot with evidence-based content; never emit slot text. 
 4. Choose the edit target: if `{activeNote}` contains an `orientation` callout (case-insensitive, optional fold marker) whose body contains only blank lines, placeholder tokens, or boilerplate template labels and no substantive guidance, replace that complete callout block. Otherwise, insert the generated callout immediately after existing YAML frontmatter, or at the beginning when frontmatter is absent. Never replace a substantive orientation callout; preserve every other note element verbatim.
 5. Apply `extract-headline` to the completed callout/analysis result and use its exact plain-text output as `headline`. Apply `extract-tags` to the same input with the default `tagLimit` unless another integer is supplied; convert its exact comma-separated output into the YAML `tags` list.
 6. Upsert exactly one `headline` and one `tags` property, preserving all other frontmatter keys and values. Create frontmatter if absent and quote or escape the headline as needed for valid YAML.
-7. Validate the final note, including edit target, preservation, callout syntax, citations, frontmatter validity, absence of duplicate keys, both skill outputs, and the Success Criteria. On success, return only the callout.
+7. Validate the final note, including edit target, preservation, callout syntax, citations, frontmatter validity, absence of duplicate keys, both skill outputs, and the Success Criteria. On success, reply with one line and do not reproduce the callout.
 
 Apply these directives in order. When constraints conflict, preserve existing note content first, then valid Obsidian/YAML syntax, evidence and citation discipline, callout structure and recommendation scope, and finally wording brevity.
 
@@ -65,7 +65,7 @@ Every rule in this section is chat-only: report the flagged item, error, or clar
 1. `{activeNote}` or a required vault reference cannot be resolved, read, or edited → stop and ask no more than 2 targeted clarification questions in chat; make no note change.
 2. evidence is too incomplete or materially conflicting to support the required callout → report the limitation in chat and ask no more than 2 targeted questions when they can resolve it; make no note change.
 3. `ponytail` skill unavailable or failing → fall back to a `yagni` discipline 
-4. If insertion, replacement, frontmatter upsert, or final validation fails, report the specific failed operation and the note's actual state in chat. Do not claim completion or emit the success callout.
+4. If insertion, replacement, frontmatter upsert, or final validation fails, report the specific failed operation and the note's actual state in chat. Do not claim completion.
 
 ## Autonomy & Approval Boundaries
 
