@@ -3,7 +3,7 @@ copilot-command-context-menu-enabled: false
 copilot-command-slash-enabled: true
 copilot-command-context-menu-order: 420
 copilot-command-model-key: ""
-copilot-command-last-used: 1794812834039
+copilot-command-last-used: 1796841632513
 ---
 ## Target
 

@@ -16,7 +16,7 @@ metadata:
   > [!highlights]+ {{Tease}}
   > {{Lede}}
   >
-  > ==Why it matters==:
+  > ==Why it matters==:  
   > {{Why it matters}}
   >
   > ==Go Deeper==:

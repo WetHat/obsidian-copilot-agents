@@ -36,7 +36,10 @@ One Markdown report in chat, no preamble:
   `(newest 20 of 34; 14 older not read)`.
 - `<N>` is the total message count in the Inbox and `<U>` the total unread
   count; when fewer than 20 messages return, `<N>` is the number returned.
-- `<M>` is the number of messages assigned to Bulk, counted before collapsing.
+- Present each bulk mail as a separate checklist item in Bulk: one `- [ ]` line
+  per bulk mail, with its sender, subject, date, flags, and link, rather than
+  collapsing all bulk mail into a single line. If `<M>` is shown, it is the
+  number of messages assigned to Bulk before thread collapsing.
 - Flags: `[read]`, `[attachment]`, `[high importance]`, `[N new in thread]`,
   `[preview only]`, `[truncated]`, `[date unclear]`.
 - `[read]` when the message is already read; an unread entry carries no flag.
@@ -114,6 +117,7 @@ No parameters; reads the signed-in Outlook Inbox, read and unread mail alike.
    address only on a name collision. Keep the subject verbatim, minus
    `Re:`/`Fwd:`. State the ask in one clause, or `no clear ask`. For Reply/Read
    use the reason and message date; for Obsolete use what expired and its date.
+   For Bulk, present each bulk mail as a separate `- [ ]` checklist item.
 8. Emit the report and stop.
 
 ## Success Criteria
@@ -125,7 +129,8 @@ Before emitting, check against the contract, fix breaches, and recheck:
 - [ ] No sender, subject, ask, deadline, or count is invented; a missing fact
   carries its flag.
 - [ ] Every Obsolete entry names its expired action and date.
-- [ ] The report stays under 600 words for 20 messages; Bulk is one line.
+- [ ] The report stays under 600 words for 20 messages; each bulk mail is a
+  separate checklist item, one line per bulk mail.
 - [ ] Every link is a `webLink` returned by `ms365`; none is built from a
   message ID.
 

@@ -3,7 +3,7 @@ copilot-command-context-menu-enabled: false
 copilot-command-slash-enabled: true
 copilot-command-context-menu-order: 425
 copilot-command-model-key: ""
-copilot-command-last-used: 1796195277973
+copilot-command-last-used: 1797352737957
 ---
 # Task
 
