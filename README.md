@@ -15,7 +15,6 @@ This repository is a curated collection of reusable AI-assistant assets for use 
 ├── projects/                     # 6 Copilot projects (project.md + AGENTS.md + CLAUDE.md)
 ├── teammates/                    # 6 teammate profiles (instructions.md + face.webp, plus MEMORY.md where present)
 ├── scripts/mcp-call.ps1          # Generic caller for remote MCP tools
-├── system-prompts/               # Migrated custom system prompt
 ├── .gitignore                    # Excludes local-only assets (see below)
 ├── README.md
 └── LICENSE                       # MIT
@@ -152,10 +151,6 @@ pwsh copilot/scripts/mcp-call.ps1 -Tool windmill_infer_content_type -Arg 'conten
 ```
 
 `-Arg` takes `name=value` and repeats for multiple arguments; a value beginning with `@` reads that file. `-StripFrontmatter` removes YAML frontmatter from `@file` arguments, and `-Raw` prints the tool's text response verbatim. `-Server` selects the server (default `windmill`), and `-ConfigPath` overrides the config location, which defaults to `copilot/opencode.json` — a file this repository does not track. Only `remote` (HTTP/SSE) servers are supported, since `local` servers are stdio child processes and need a different transport.
-
-# System Prompts
-
-`system-prompts/` holds the migrated custom system prompt. `Migrated Custom System Prompt.md` defines two context-specific overrides: an included "Obsidian flavored Markdown" section takes absolute precedence over conflicting formatting guidance, and the `|>` operator invokes a skill on its left operand, so `"Some text" |> ExtractTakeaways(listLimit=2)` is executed and replaced by its result before rendering. That example names an asset this repository no longer tracks, and no tracked single-file asset currently uses the same contract.
 
 # License
 
