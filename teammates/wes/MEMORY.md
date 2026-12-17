@@ -1,0 +1,2 @@
+The user does not use the legacy (non-agentic) Quick Chat; treat Quick Chat-only features such as copilot/system-prompts/ as unused and point to agentic Copilot Chat, AGENTS.md, projects, skills, and teammates instead.
+2026-12-17 · User corrected that the Quick Chat system-prompt dropdown is only found in legacy chat, which they no longer use; they created dummy files in copilot/system-prompts but the settings do not appear in agentic Copilot Chat.
